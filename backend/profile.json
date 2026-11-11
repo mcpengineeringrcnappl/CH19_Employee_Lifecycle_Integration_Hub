@@ -1,0 +1,200 @@
+{
+  "chapter": 19,
+  "title": "Employee Lifecycle Integration Hub",
+  "concept": "Enterprise Integration Architecture and MCP Connectivity Patterns",
+  "domain": "Human Resources",
+  "policy": "Use canonical domain contracts, anti-corruption layers and event-safe integration minimize employee data.",
+  "entities": [
+    "Employee pseudonymous ID",
+    "role",
+    "onboarding task",
+    "entitlement",
+    "asset request"
+  ],
+  "capabilities": [
+    {
+      "name": "equipment_request",
+      "description": "Prepare a data-minimized managed-equipment preview for independent approval; do not provision an asset.",
+      "server": "primary",
+      "output_model": "EquipmentRequestResult",
+      "parameter_schema": {"type": "object", "properties": {"asset_type": {"type": "string", "default": "managed_laptop", "enum": ["managed_laptop", "managed_phone", "accessory"]}, "reason": {"type": "string", "default": "Role-appropriate managed equipment", "minLength": 1, "maxLength": 300}}, "additionalProperties": false},
+      "example_parameters": {"asset_type": "managed_laptop", "reason": "Role-appropriate managed equipment"}
+    },
+    {
+      "name": "employee_profile_reference",
+      "description": "Retrieve only the authorized pseudonymous employee reference and role, without personal identity or payroll fields.",
+      "server": "primary",
+      "output_model": "EmployeeProfileResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "onboarding_task_status",
+      "description": "Retrieve counts and pending task names for the selected pseudonymous onboarding record.",
+      "server": "primary",
+      "output_model": "OnboardingStatusResult",
+      "parameter_schema": {"type": "object", "properties": {}, "additionalProperties": false},
+      "example_parameters": {}
+    },
+    {
+      "name": "policy_lookup",
+      "description": "Return a versioned static learning policy for onboarding or managed equipment.",
+      "server": "primary",
+      "output_model": "PolicyLookupResult",
+      "parameter_schema": {"type": "object", "properties": {"policy_id": {"type": "string", "default": "equipment", "enum": ["equipment", "onboarding"]}}, "additionalProperties": false},
+      "example_parameters": {"policy_id": "equipment"}
+    }
+  ],
+  "servers": [
+    "primary"
+  ],
+  "read_only": false,
+  "workflow": "employee-review",
+  "records": [
+    {
+      "id": "8311c6d2-07b9-4047-a23f-65b709debaed",
+      "workspace": "workspace-east",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Employee pseudonymous ID / synthetic alpha",
+      "kind": "Employee pseudonymous ID",
+      "data": {
+        "employee_reference": "employee-pseudonym-alpha",
+        "role": "engineer",
+        "tasks": [
+          {
+            "name": "Identity onboarding",
+            "complete": true
+          },
+          {
+            "name": "Managed equipment",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "4503c782-2130-42f7-89dd-f8ed44c18bad",
+      "workspace": "workspace-east",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Employee pseudonymous ID / synthetic beta",
+      "kind": "Employee pseudonymous ID",
+      "data": {
+        "employee_reference": "employee-pseudonym-alpha",
+        "role": "engineer",
+        "tasks": [
+          {
+            "name": "Identity onboarding",
+            "complete": true
+          },
+          {
+            "name": "Managed equipment",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "a7aa6716-a511-4e36-bb62-ab546a5dba95",
+      "workspace": "workspace-west",
+      "subject": "subject-alpha",
+      "encounter": "encounter-alpha",
+      "title": "Employee pseudonymous ID / synthetic alpha",
+      "kind": "Employee pseudonymous ID",
+      "data": {
+        "employee_reference": "employee-pseudonym-alpha",
+        "role": "engineer",
+        "tasks": [
+          {
+            "name": "Identity onboarding",
+            "complete": true
+          },
+          {
+            "name": "Managed equipment",
+            "complete": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "b430f54c-90a6-4529-81f9-bc9d609811d9",
+      "workspace": "workspace-west",
+      "subject": "subject-beta",
+      "encounter": "encounter-beta",
+      "title": "Employee pseudonymous ID / synthetic beta",
+      "kind": "Employee pseudonymous ID",
+      "data": {
+        "employee_reference": "employee-pseudonym-alpha",
+        "role": "engineer",
+        "tasks": [
+          {
+            "name": "Identity onboarding",
+            "complete": true
+          },
+          {
+            "name": "Managed equipment",
+            "complete": false
+          }
+        ]
+      }
+    }
+  ],
+  "example_parameters": {"asset_type": "managed_laptop", "reason": "Role-appropriate managed equipment", "policy_id": "equipment"},
+  "denied_parameters": null,
+  "parameter_schema": {
+    "type": "object",
+    "properties": {
+      "asset_type": {"type": "string", "default": "managed_laptop", "enum": ["managed_laptop", "managed_phone", "accessory"]},
+      "reason": {"type": "string", "default": "Role-appropriate managed equipment", "minLength": 1, "maxLength": 300},
+      "policy_id": {"type": "string", "default": "equipment", "enum": ["equipment", "onboarding"]}
+    },
+    "additionalProperties": false
+  },
+  "record_schema": {
+    "type": "object",
+    "properties": {
+      "employee_reference": {
+        "type": "string"
+      },
+      "role": {
+        "type": "string"
+      },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "complete": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "name",
+            "complete"
+          ]
+        }
+      }
+    },
+    "required": [
+      "employee_reference",
+      "role",
+      "tasks"
+    ]
+  },
+  "ui_port": 5192,
+  "api_port": 8019,
+  "accent": "#745381",
+  "personas": [
+    "HR partner",
+    "hiring manager",
+    "IT service desk"
+  ],
+  "limitations": [
+    "Synthetic fixtures only; no external-system operation, professional decision or compliance certification.",
+    "Public local demo identities are not production authentication."
+  ]
+}

@@ -1,0 +1,15 @@
+
+> mcp-ch19-employee-lifecycle-integration-hub@1.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /tmp/chapter-frontend-MPIPep
+
+ ✓ src/WorkflowLifecycle.test.tsx (2 tests) 71ms
+ ✓ src/learning.test.tsx (10 tests) 203ms
+
+ Test Files  2 passed (2)
+      Tests  12 passed (12)
+   Start at  02:52:03
+   Duration  722ms (environment 39%, tests 24%, transform 16%, setup 11%, import 9%)
+
